@@ -1,0 +1,22 @@
+from django.contrib import admin
+from django.urls import path
+from django.conf import settings
+from django.conf.urls.static import static
+from listings.views import map_view, listings_geojson, simplified_map_view, simplified_geojson
+from transit_layer.views import metro_stations_geojson, transit_geojson
+from stores_layer.views import stores_geojson
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("", map_view, name="map"),
+    path("simplified/", simplified_map_view, name="simplified_map"),
+    path("api/listings.geojson", listings_geojson, name="listings_geojson"),
+    path("api/listings-simplified.geojson", simplified_geojson, name="simplified_geojson"),
+    path("api/metro_stations.geojson", metro_stations_geojson, name="metro_stations_geojson"),
+    path("api/transit.geojson", transit_geojson, name="transit_geojson"),
+    path("api/stores.geojson", stores_geojson, name="stores_geojson"),
+]
+
+# Serve media files in development
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
